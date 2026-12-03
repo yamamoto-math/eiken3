@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>英検3級ドリル</title>
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--ink:#1d2433;--sub:#5b6478;--line:#e2e6ef;--pri:#6b45c9;--pri-ink:#fff;--ok:#1a8a4a;--ok-bg:#e7f6ee;--ng:#c93c3c;--ng-bg:#fdecec;--key:#eef1f7;--grid:#d9deea;--axis:#5b6478;--shA:#2f6fed;--shB:#e8833a;}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12151c;--card:#1b2030;--ink:#e8ebf2;--sub:#9aa3b8;--line:#2b3246;--pri:#a98bff;--pri-ink:#140b2b;--ok:#4cc38a;--ok-bg:#16332a;--ng:#ff7a7a;--ng-bg:#3a1d22;--key:#252b3d;--grid:#2e3549;--axis:#9aa3b8;--shA:#6b96ff;--shB:#f0a060;}}
+:root[data-theme="dark"]{--bg:#12151c;--card:#1b2030;--ink:#e8ebf2;--sub:#9aa3b8;--line:#2b3246;--pri:#a98bff;--pri-ink:#140b2b;--ok:#4cc38a;--ok-bg:#16332a;--ng:#ff7a7a;--ng-bg:#3a1d22;--key:#252b3d;--grid:#2e3549;--axis:#9aa3b8;--shA:#6b96ff;--shB:#f0a060;}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#app{max-width:560px;margin:0 auto;padding:16px 16px calc(32px + env(safe-area-inset-bottom))}
+.top{padding:12px 4px 8px}
+.top h1{margin:0;font-size:24px;letter-spacing:.02em}
+.sub{margin:4px 0 0;color:var(--sub);font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:12px}
+.card h2{font-size:16px;margin:0 0 8px}
+.lbl{display:block;font-size:13px;color:var(--sub);margin:16px 0 6px;font-weight:600}
+.lbl:first-child{margin-top:0}
+.txt{width:100%;font:inherit;font-size:16px;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px}
+.seg.col{grid-auto-flow:row}
+.opt{padding:12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);font-size:15px;font-weight:600;text-align:center}
+.opt.on{border-color:var(--pri);background:var(--pri);color:var(--pri-ink)}
+.btn{display:block;width:100%;border:0;border-radius:12px;padding:14px;font-size:16px;font-weight:700;background:var(--key)}
+.btn.pri{background:var(--pri);color:var(--pri-ink)}
+.btn:disabled{opacity:.4;cursor:default}
+a.btn{text-align:center;text-decoration:none;color:inherit}
+.btn.line{background:#06c755;color:#fff}
+.link.small{display:block;margin:10px auto 0;font-size:13px;font-weight:500}
+.big{margin-top:20px;padding:16px;font-size:17px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.hist{list-style:none;margin:0;padding:0}
+.hist li{display:flex;gap:8px;justify-content:space-between;padding:8px 0;border-top:1px solid var(--line);font-size:14px}
+.hist li:first-child{border-top:0}
+.hist span:first-child{color:var(--sub);white-space:nowrap}
+.qtop{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px;color:var(--sub)}
+.link{background:none;border:0;padding:6px 0;color:var(--pri);font-weight:600}
+.cnt{font-weight:700;color:var(--ink)}
+.bar{height:6px;background:var(--line);border-radius:3px;margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--pri);transition:width .3s}
+.qno{font-size:13px;font-weight:700;color:var(--pri)}
+.qtext{font-size:18px;line-height:1.8;margin-top:6px}
+.qtext .eq{display:block;text-align:center;font-size:24px;font-weight:700;margin:8px 0;white-space:nowrap}
+.fig{margin-top:12px;display:flex;justify-content:center}
+.fig svg{width:100%;max-width:320px;height:auto}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.1;margin:0 2px}
+.frac>span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}
+.arow{display:flex;align-items:center;justify-content:center;gap:8px;font-size:22px;font-weight:700;flex-wrap:wrap}
+.box{min-width:96px;height:52px;padding:0 12px;border-radius:10px;border:2px solid var(--line);background:var(--bg);font-size:24px;font-weight:700}
+.box.f{border-color:var(--pri);box-shadow:0 0 0 3px color-mix(in srgb,var(--pri) 25%,transparent)}
+.coord .box{min-width:72px}
+.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
+.keys button{height:54px;border:0;border-radius:12px;background:var(--key);font-size:22px;font-weight:700}
+.keys button:active{filter:brightness(.92)}
+.choices{display:grid;gap:8px}
+.choices .opt{font-size:17px;padding:14px}
+.fb{border-radius:12px;padding:14px;font-size:16px}
+.fb.ok{background:var(--ok-bg);color:var(--ok)}
+.fb.ng{background:var(--ng-bg);color:var(--ng)}
+.mark{font-size:22px;font-weight:800;margin-bottom:4px}
+.fb .you{color:var(--ink);font-size:15px}
+.exp{margin-top:12px;line-height:1.9;font-size:16px}
+.exph{font-size:13px;font-weight:700;color:var(--sub);margin-bottom:4px}
+.score{text-align:center;padding:12px 0 4px}
+.score b{font-size:56px;line-height:1}
+.score small{font-size:20px;color:var(--sub)}
+.score p{margin:8px 0 0;font-size:16px}
+.rlist{list-style:none;margin:0;padding:0}
+.rlist li{display:grid;grid-template-columns:28px 1fr;gap:6px;padding:10px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.6}
+.rlist li:first-child{border-top:0}
+.rlist .m{font-weight:800;font-size:18px}
+.rlist .m.ok{color:var(--ok)}.rlist .m.ng{color:var(--ng)}
+.rlist .rd{color:var(--sub)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:20px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+:root{--gold:#f2b705;--gold-ink:#3a2a00;--silver:#8a96a8;--silver-ink:#fff;--bronze:#bf7535;--bronze-ink:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--gold:#e0a82e;--gold-ink:#1d1500;--silver:#b6c0cf;--silver-ink:#12151c;--bronze:#d08a4a;--bronze-ink:#12151c}}
+:root[data-theme="dark"]{--gold:#e0a82e;--gold-ink:#1d1500;--silver:#b6c0cf;--silver-ink:#12151c;--bronze:#d08a4a;--bronze-ink:#12151c}
+.streak{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:14px;line-height:1.5}
+.sn{flex:none;text-align:center;font-size:12px;color:var(--sub)}
+.sn b{display:block;font-size:30px;line-height:1.1;color:var(--pri)}
+.cal-h{display:flex;align-items:center;justify-content:space-between;margin-top:14px}
+.cal-h button{width:40px;height:40px;border:0;border-radius:10px;background:var(--key);font-size:20px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:8px;text-align:center}
+.wd{font-size:12px;color:var(--sub);padding:2px 0}
+.d{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:50%;font-size:14px}
+.sun{color:var(--ng)}.sat{color:var(--pri)}
+.d.future{opacity:.45}
+.d.today{box-shadow:inset 0 0 0 2px var(--pri);font-weight:700}
+.d.done{background:var(--pri);color:var(--pri-ink);font-weight:700}
+.d.gold{background:var(--gold);color:var(--gold-ink);font-weight:800}
+.d.silver{background:var(--silver);color:var(--silver-ink);font-weight:800}
+.d.bronze{background:var(--bronze);color:var(--bronze-ink);font-weight:800}
+.cal-f{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:12px;color:var(--sub);align-items:center}
+.cal-f span:last-child{margin-left:auto}
+.lg{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px;margin-right:4px}
+.lg.done{background:var(--pri)}.lg.gold{background:var(--gold)}.lg.silver{background:var(--silver)}.lg.bronze{background:var(--bronze)}
+.stamp{width:92px;height:92px;border-radius:50%;border:4px solid var(--pri);color:var(--pri);margin:4px auto 10px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;font-size:13px;transform:rotate(-12deg);animation:stp .5s cubic-bezier(.2,1.6,.4,1) both}
+.stamp span{font-size:20px;line-height:1.2}
+.stamp .ic{width:28px;height:28px;margin-bottom:-2px}
+.stamp.gold .ic{width:44px;height:44px}
+.stamp.silver .ic{width:36px;height:36px}
+.stamp.bronze .ic{width:32px;height:32px}
+.stamp.gold{background:color-mix(in srgb,var(--gold) 14%,transparent)}
+.stamp.silver{background:color-mix(in srgb,var(--silver) 12%,transparent)}
+.stamp.bronze{background:color-mix(in srgb,var(--bronze) 12%,transparent)}
+.d{flex-direction:column;line-height:1}
+.d .ic{width:15px;height:15px;margin-bottom:1px}
+.d .ic+span{font-size:11px}
+.lgi svg{width:16px;height:16px;vertical-align:-3px;margin-right:2px}
+.lgi.gold svg{color:var(--gold)}.lgi.silver svg{color:var(--silver)}.lgi.bronze svg{color:var(--bronze)}
+.d.bronze .ic path:last-child{fill:var(--bronze)}
+.stamp.gold{width:136px;height:136px;border-width:6px;border-color:var(--gold);color:var(--gold);font-size:16px}
+.stamp.gold span{font-size:30px}
+.stamp.silver{width:118px;height:118px;border-width:5px;border-color:var(--silver);color:var(--silver);font-size:15px}
+.stamp.silver span{font-size:26px}
+.stamp.bronze{width:104px;height:104px;border-color:var(--bronze);color:var(--bronze);font-size:14px}
+.stamp.bronze span{font-size:23px}
+@keyframes stp{from{transform:scale(2.2) rotate(-12deg);opacity:0}to{transform:scale(1) rotate(-12deg);opacity:1}}
+@media (prefers-reduced-motion:reduce){.stamp{animation:none}}
+.stk{text-align:center;font-size:14px;color:var(--sub)}
+.stk b{color:var(--pri);font-size:18px}
+svg text{font-family:inherit}
+.gl{stroke:var(--grid);stroke-width:1}
+.ax{stroke:var(--axis);stroke-width:1.5}
+.arh{fill:var(--axis)}
+.tk{fill:var(--sub);font-size:9px}
+.axl{fill:var(--sub);font-size:12px;font-style:italic}
+.pt{fill:var(--pri)}
+.ptl{fill:var(--ink);font-size:13px;font-weight:700}
+.gd{stroke:var(--axis);stroke-width:1;stroke-dasharray:3 3}.tk2{fill:var(--sub);font-size:11px}.axl2{fill:var(--sub);font-size:11px}.lnA{fill:none;stroke:var(--shA);stroke-width:2.5}.lnB{fill:none;stroke:var(--shB);stroke-width:2.5}.lnl{font-size:13px;font-weight:700}.lnAt{fill:var(--shA);stroke:none}.lnBt{fill:var(--shB);stroke:none}.rc{fill:none;stroke:var(--ink);stroke-width:2}.qtext small{color:var(--sub);font-size:13px}
+.miss .mh{display:flex;justify-content:space-between;align-items:baseline}.miss .mh span b{font-size:22px;color:var(--ng)}.ms{color:var(--sub);font-size:13px;margin:6px 0 10px}.miss .btn{width:100%;margin-top:8px}.qu{margin-left:8px;font-weight:600;color:var(--sub)}
+.qtext .en{display:block;font-size:21px;font-weight:600;margin:10px 0 2px;line-height:1.6;font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif}
+.qtext .en.big{font-size:30px;text-align:center}
+.qtext .jp{display:block;color:var(--sub);font-size:15px}
+.qtext .jp.big{color:var(--ink);font-size:18px;font-weight:700;margin-top:8px}
+.tr{display:block;margin-top:6px;color:var(--sub);font-size:14px;line-height:1.7}
+.bl{color:var(--pri);white-space:nowrap}
+.slot{min-height:64px;border:2px dashed var(--line);border-radius:12px;padding:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.ph{color:var(--sub);font-size:14px;padding:0 4px}
+.endp{font-size:22px;font-weight:700;margin-left:2px}
+.pool{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;justify-content:center}
+.tile{border:1.5px solid var(--line);background:var(--key);border-radius:10px;padding:10px 14px;font-size:18px;font-weight:600;font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif}
+.tile.on{background:var(--pri);border-color:var(--pri);color:var(--pri-ink)}
+.tile.gone{visibility:hidden}
+.hint{text-align:center;color:var(--sub);font-size:12px;margin:10px 0 0}
+.tin{width:200px;font-size:24px;font-weight:600;padding:10px 12px;border-radius:10px;border:2px solid var(--pri);background:var(--bg);color:var(--ink);font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif}
+.choices .opt{font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif}
+.shA{fill:color-mix(in srgb,var(--shA) 30%,transparent);stroke:var(--shA);stroke-width:2}
+.shB{fill:color-mix(in srgb,var(--shB) 30%,transparent);stroke:var(--shB);stroke-width:2}
+.shl{fill:var(--ink);font-size:14px;font-weight:700}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<div class="toast" id="toast"></div>
+<script>
+/* ---------- 小道具 ---------- */
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[R(0,a.length-1)];
+const nz=(a,b)=>{let v;do v=R(a,b);while(v===0);return v;};
+const M=n=>n<0?'−'+(-n):''+n;            // 表示用の数
+const P=n=>n<0?'('+M(n)+')':M(n);         // 代入するとき用（負はかっこ）
+const A=n=>Math.abs(n);
+function lin(a,b){                         // ax + b を文字に
+  let s='';
+  if(a!==0) s=a===1?'x':a===-1?'−x':M(a)+'x';
+  if(b!==0){ if(s) s+=b>0?' + '+b:' − '+(-b); else s=M(b); }
+  return s||'0';
+}
+const frac=(n,d)=>`<span class="frac" data-t="${n}/${d}"><span>${n}</span><span>${d}</span></span>`;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+/* ---------- 英検3級（問題はこのアプリ用のオリジナル） ---------- */
+/* 1問 = [英文（___ が空所）, 正解, ちがう選択肢×3, 日本語訳, ポイント] */
+const VOCAB_B=[
+["My sister likes ___ very much. She plays the piano every day.","music","sports","science","history","私の姉は音楽が大好きです。毎日ピアノをひきます。","ピアノをひく → <b>music（音楽）</b>"],
+["It's very cold today. Please close the ___.","window","desk","chair","clock","今日はとても寒いです。窓を閉めてください。","寒いので閉めるのは <b>window（窓）</b>"],
+["I'm ___. Can I have something to eat?","hungry","sleepy","tall","kind","おなかがすいています。何か食べてもいいですか。","食べたい → <b>hungry（おなかがすいた）</b>"],
+["Ken went to the ___ to borrow some books.","library","station","hospital","bank","ケンは本を借りに図書館へ行きました。","本を借りる場所 → <b>library（図書館）</b>"],
+["Mr. Sato is our ___. He teaches us English.","teacher","doctor","pilot","farmer","佐藤先生は私たちの先生です。英語を教えてくれます。","teaches（教える）→ <b>teacher（先生）</b>"],
+["Please ___ me your notebook. I want to see it.","show","tell","speak","listen","あなたのノートを見せてください。見たいです。","「（人）に（物）を見せる」は <b>show 人 物</b>"],
+["My birthday is in ___. It's the second month of the year.","February","April","June","October","私の誕生日は2月です。1年の2番目の月です。","2番目の月 → <b>February（2月）</b>"],
+["A: How ___ is this bag?  B: It's 3,000 yen.","much","many","old","long","A：このかばんはいくらですか。B：3,000円です。","値段をたずねる → <b>How much</b>"],
+["I usually get up ___ six thirty.","at","in","on","for","私はふだん6時30分に起きます。","時刻の前は <b>at</b>"],
+["My father was born ___ 1980.","in","at","on","to","私の父は1980年に生まれました。","年・月の前は <b>in</b>"],
+["Yuki is good ___ playing tennis.","at","in","on","with","ユキはテニスをするのが上手です。","<b>be good at ～</b>（～が上手だ）"],
+["Tom ___ to the park yesterday.","went","goes","going","go","トムは昨日公園へ行きました。","yesterday（昨日）なので過去形 <b>went</b>"],
+["I ___ watching TV when my mother came home.","was","am","were","is","母が帰ってきたとき、私はテレビを見ていました。","主語が I の過去進行形 → <b>was</b> ＋ ing"],
+["Mt. Fuji is the ___ mountain in Japan.","highest","higher","high","most high","富士山は日本でいちばん高い山です。","the ＋ ～est（いちばん～）→ <b>highest</b>"],
+["Kate can run ___ than her brother.","faster","fast","fastest","more fast","ケイトはお兄さんより速く走れます。","than（～より）の前は比較級 <b>faster</b>"],
+["There ___ many children in the park now.","are","is","be","was","今、公園にたくさんの子どもがいます。","children は複数・now なので <b>are</b>"],
+["I want ___ a doctor in the future.","to be","be","being","been","私は将来、医者になりたいです。","<b>want to ～</b>（～したい）"],
+["Don't ___ late for school.","be","is","are","being","学校に遅れてはいけません。","Don't のあとは動詞の原形 → <b>be</b>"],
+["A: Whose umbrella is this?  B: It's ___.","hers","her","she","herself","A：これはだれのかさですか。B：彼女のものです。","「彼女のもの」→ <b>hers</b>"],
+["It was raining, ___ we didn't play soccer.","so","but","or","because","雨が降っていたので、私たちはサッカーをしませんでした。","「だから」→ <b>so</b>"],
+["I stayed home ___ I was sick.","because","so","but","or","私は病気だったので家にいました。","理由「～なので」→ <b>because</b>"],
+["My mother ___ breakfast every morning.","makes","make","making","to make","母は毎朝、朝食を作ります。","主語が3人称単数・毎朝の習慣 → <b>makes</b>"],
+["The weather was very ___, so we went to the beach.","nice","sad","busy","angry","天気がとてもよかったので、私たちは海へ行きました。","海へ行けた → <b>nice（よい）</b>"],
+["Turn ___ at the next corner, and you'll see the station.","left","long","last","little","次の角を左に曲がると、駅が見えます。","<b>turn left</b>（左に曲がる）"],
+["We ___ a good time at the party last night.","had","took","made","got","私たちは昨夜のパーティーで楽しく過ごしました。","<b>have a good time</b>（楽しく過ごす）の過去形"],
+["My uncle lives ___ a big city.","in","at","for","of","私のおじは大きな都市に住んでいます。","広い場所（都市・国）の中 → <b>in</b>"],
+["This is ___ bag. I bought it yesterday.","my","me","I","mine","これは私のかばんです。昨日買いました。","名詞（bag）の前は「私の」→ <b>my</b>"],
+["Let's ___ soccer after school.","play","plays","playing","played","放課後にサッカーをしよう。","Let's のあとは動詞の原形 → <b>play</b>"],
+["A: ___ do you go to school?  B: By bike.","How","What","Where","Who","A：どうやって学校へ行きますか。B：自転車です。","手段をたずねる → <b>How</b>"],
+["We have a lot of snow in ___. It's very cold.","winter","summer","spring","fall","冬はたくさん雪が降ります。とても寒いです。","雪・寒い → <b>winter（冬）</b>"]];
+const VOCAB_S=[
+["I'm looking forward to ___ you again.","seeing","see","saw","seen","またあなたに会えるのを楽しみにしています。","<b>look forward to ～ing</b>（～を楽しみにする）"],
+["This book was ___ by a famous writer.","written","wrote","write","writing","この本は有名な作家によって書かれました。","受け身「be動詞 ＋ 過去分詞」→ <b>written</b>"],
+["I have ___ been to Kyoto. I want to go there someday.","never","ever","already","yet","私は一度も京都へ行ったことがありません。いつか行きたいです。","「一度も～ない」→ <b>never</b>"],
+["Have you finished your homework ___?","yet","already","never","ago","もう宿題は終わりましたか。","疑問文の「もう」→ <b>yet</b>"],
+["My brother has lived in Canada ___ three years.","for","since","from","during","兄は3年間カナダに住んでいます。","期間「～の間」→ <b>for</b>"],
+["I've known Mika ___ I was a child.","since","for","until","during","私は子どものころからミカを知っています。","起点「～から（ずっと）」→ <b>since</b>"],
+["Do you know the boy ___ is playing the guitar?","who","which","what","whose","ギターをひいている男の子を知っていますか。","人（the boy）を説明 → <b>who</b>"],
+["This is the cake ___ my mother made.","that","who","what","where","これは母が作ったケーキです。","物（the cake）を説明 → <b>that</b>"],
+["I don't know ___ to use this machine.","how","what","which","who","この機械の使い方がわかりません。","<b>how to ～</b>（～のしかた）"],
+["Emi stopped ___ and looked at the sky.","walking","walk","to walking","walked","エミは歩くのをやめて、空を見上げました。","<b>stop ～ing</b>（～するのをやめる）"],
+["Thank you for ___ me.","helping","help","helped","to help","手伝ってくれてありがとう。","前置詞 for のあとは ing形 → <b>helping</b>"],
+["English is ___ in many countries.","spoken","speak","speaking","spoke","英語は多くの国で話されています。","受け身「be動詞 ＋ 過去分詞」→ <b>spoken</b>"],
+["Which do you like ___, summer or winter?","better","well","good","much","夏と冬では、どちらのほうが好きですか。","2つをくらべて「～のほうが好き」→ <b>like ～ better</b>"],
+["Kenta is as tall ___ his father.","as","than","so","that","ケンタはお父さんと同じくらいの背の高さです。","<b>as ～ as …</b>（…と同じくらい～）"],
+["If it ___ tomorrow, we will stay home.","rains","rained","will rain","raining","もし明日雨が降れば、私たちは家にいます。","if の文では未来のことも<b>現在形</b>で表す → <b>rains</b>"],
+["The news made me ___.","happy","happily","happiness","to happy","その知らせは私を幸せにしました。","<b>make 人 ＋ 形容詞</b>（人を～にする）"],
+["My grandmother told me ___ careful when I cross the street.","to be","be","being","been","祖母は私に、道を渡るときは気をつけるように言いました。","<b>tell 人 to ～</b>（人に～するように言う）"],
+["A: Can I use your pen?  B: Sure. Go ___.","ahead","away","back","out","A：ペンを使ってもいいですか。B：どうぞ。","<b>Go ahead.</b>（どうぞ）"],
+["I couldn't sleep well last night, so I'm very ___ now.","tired","excited","surprised","interested","昨夜よく眠れなかったので、今とても疲れています。","眠れなかった → <b>tired（疲れた）</b>"],
+["I'm ___ my key. I can't find it.","looking for","looking at","looking like","looking after","かぎをさがしています。見つかりません。","<b>look for ～</b>（～をさがす）"],
+["Please take ___ of my dog while I'm away.","care","help","look","part","私がいない間、犬の世話をしてください。","<b>take care of ～</b>（～の世話をする）"],
+["Ms. Brown is ___ of her son because he won the race.","proud","afraid","tired","full","ブラウンさんは息子がレースで勝ったので、彼をほこりに思っています。","<b>be proud of ～</b>（～をほこりに思う）"],
+["Our school was ___ in 1950.","built","build","building","builds","私たちの学校は1950年に建てられました。","受け身「be動詞 ＋ 過去分詞」→ <b>built</b>"],
+["I was ___ to hear the news.","surprised","surprising","surprise","surprises","その知らせを聞いて驚きました。","人が「驚いた」→ <b>surprised</b>"],
+["Ken is the ___ popular student in our class.","most","more","much","best","ケンはクラスでいちばん人気のある生徒です。","長い語の「いちばん～」→ <b>the most</b> ＋ 形容詞"],
+["My dream is ___ around the world.","to travel","travel","traveled","travels","私の夢は世界中を旅することです。","「～すること」→ <b>to ＋ 動詞の原形</b>"],
+["Sarah ___ a letter when I called her.","was writing","is writing","writes","has written","私が電話したとき、サラは手紙を書いていました。","過去のある時点でしていたこと → <b>was writing</b>"],
+["A: How ___ does it take to the station?  B: About ten minutes.","long","far","much","many","A：駅までどのくらい時間がかかりますか。B：約10分です。","時間の長さ → <b>How long</b>"],
+["Mike is interested ___ Japanese culture.","in","at","on","for","マイクは日本の文化に興味があります。","<b>be interested in ～</b>（～に興味がある）"],
+["Hurry up, ___ you'll miss the bus.","or","and","but","so","急ぎなさい、さもないとバスに乗りおくれますよ。","命令文 ＋ <b>or</b>（さもないと）"]];
+const TALK_B=[
+["A: Thank you for the present.<br>B: ___ I hope you like it.","You're welcome.","See you.","Here you are.","I'm fine.","A：プレゼントをありがとう。B：どういたしまして。気に入ってくれるといいな。","お礼への返事 → <b>You're welcome.</b>"],
+["A: Can I borrow your eraser?<br>B: ___ Here you are.","Sure.","No, I'm not.","Yes, I do.","Me, too.","A：消しゴムを借りてもいい？ B：いいよ。はい、どうぞ。","Can I ～? への「いいよ」→ <b>Sure.</b>"],
+["A: How about going to the movies tonight?<br>B: ___ What time should we meet?","That's a good idea.","I'm sorry to hear that.","No, thank you.","You're welcome.","A：今夜映画に行かない？ B：いい考えだね。何時に会おうか。","会う時間を聞いている → さそいにのっている"],
+["A: I'm going to Hokkaido next week.<br>B: ___","Have a nice trip!","Nice to meet you.","Good night.","Excuse me.","A：来週北海道へ行くんだ。B：よい旅を！","旅行に行く人へ → <b>Have a nice trip!</b>"],
+["A: Whose bike is this?<br>B: ___","It's my brother's.","It's blue.","It's in the park.","It's very old.","A：これはだれの自転車？ B：兄のだよ。","Whose（だれの）→ 持ち主を答える"],
+["A: What's wrong, Tom?<br>B: ___","I have a headache.","I'm fine, thanks.","It's sunny.","That's right.","A：どうしたの、トム？ B：頭が痛いんだ。","What's wrong?（どうしたの）→ 困っていることを答える"],
+["A: Do you want some more cake?<br>B: ___ I'm full.","No, thank you.","Yes, please.","Here you are.","You're welcome.","A：ケーキをもっといかが？ B：いいえ、けっこうです。おなかいっぱいです。","I'm full（おなかいっぱい）→ ことわる"],
+["A: How often do you play tennis?<br>B: ___","Twice a week.","For two hours.","At the park.","With my friends.","A：どのくらいテニスをするの？ B：週に2回だよ。","How often（何回）→ 回数を答える"],
+["A: When is your birthday?<br>B: ___","It's July 7.","I'm thirteen.","At seven.","In the park.","A：誕生日はいつ？ B：7月7日だよ。","When（いつ）→ 日付を答える"],
+["A: I lost my wallet.<br>B: ___","That's too bad.","That's great.","Good luck.","You're welcome.","A：さいふをなくしちゃった。B：それはお気の毒に。","悪い知らせへ → <b>That's too bad.</b>"],
+["A: Which bus goes to the museum?<br>B: ___","Take the No. 5 bus.","It's 200 yen.","About 20 minutes.","I like buses.","A：どのバスが博物館へ行きますか。B：5番のバスに乗ってください。","Which bus（どのバス）→ バスを答える"],
+["A: How was your weekend?<br>B: ___ I went camping with my family.","It was great.","I'm OK.","It's Saturday.","See you next week.","A：週末はどうだった？ B：すごくよかったよ。家族とキャンプに行ったんだ。","How was ～?（～はどうだった）→ 感想を答える"],
+["A: Can you help me with my homework?<br>B: ___ I'm busy now.","Sorry, I can't.","Sure, I can.","Yes, please.","Here you are.","A：宿題を手伝ってくれる？ B：ごめん、できないんだ。今いそがしくて。","I'm busy → ことわっている"],
+["A: Let's eat lunch together.<br>B: ___ Where shall we go?","OK.","No, I didn't.","I'm not hungry.","You're welcome.","A：いっしょにお昼を食べよう。B：いいよ。どこに行こうか。","どこに行くか聞いている → さそいにのっている"],
+["A: What time is it now?<br>B: ___","It's ten thirty.","It's Monday.","It's sunny.","It's mine.","A：今何時？ B：10時30分だよ。","What time（何時）→ 時刻を答える"]];
+const TALK_S=[
+["A: Excuse me. Could you tell me the way to the station?<br>B: ___ Go straight and turn right at the bank.","Sure.","I'm sorry, I don't know.","Here you are.","You're welcome.","A：すみません。駅への道を教えてくれますか。B：いいですよ。まっすぐ行って銀行を右に曲がってください。","あとで道を教えている → 引き受けている"],
+["A: I'm going to take a math test tomorrow.<br>B: ___","Good luck!","Congratulations!","Have a nice weekend.","Same to you.","A：明日、数学のテストを受けるんだ。B：がんばってね！","これからテストの人へ → <b>Good luck!</b>"],
+["A: Mom, I'm home. Is there anything to eat?<br>B: ___","There are some cookies on the table.","I'm going shopping.","No, I'm not hungry.","Dinner was good.","A：お母さん、ただいま。何か食べるものある？ B：テーブルの上にクッキーがあるわよ。","食べるものがあるか → ある場所を答える"],
+["A: Have you ever been to Okinawa?<br>B: ___ I went there last summer.","Yes, I have.","No, I haven't.","Yes, I did.","Yes, I am.","A：沖縄に行ったことはある？ B：うん、あるよ。去年の夏に行ったんだ。","Have you ～? には <b>have</b> で答える"],
+["A: Shall we go to the park this afternoon?<br>B: ___ It's going to rain.","Maybe another day.","Sounds great.","Yes, let's.","Here it is.","A：午後に公園へ行かない？ B：また別の日にしよう。雨が降りそうだよ。","雨が降りそう → ことわっている"],
+["A: This T-shirt is too small for me.<br>B: ___","How about this one? It's larger.","It looks good on you.","That's too bad.","I'll take it.","A：このTシャツは私には小さすぎます。B：こちらはいかがですか。もっと大きいですよ。","小さすぎる → 大きいものをすすめる"],
+["A: Why were you late this morning?<br>B: ___","I missed the bus.","I got up early.","By bus.","At eight.","A：今朝はどうして遅れたの？ B：バスに乗りおくれたんだ。","Why（なぜ）→ 理由を答える"],
+["A: Hi, Jenny. You look happy.<br>B: ___","I got a perfect score on the test.","I lost my bag.","I have a cold.","It's raining.","A：やあ、ジェニー。うれしそうだね。B：テストで満点をとったの。","うれしそう → うれしい理由を答える"],
+["A: How long have you lived in this town?<br>B: ___","For five years.","Five years ago.","Next year.","By train.","A：この町にどのくらい住んでいるの？ B：5年間だよ。","How long（どのくらいの間）→ 期間を答える"],
+["A: He's out now. Can I take a message?<br>B: ___ Please tell him to call me back.","Yes, please.","No, thank you.","That's right.","Hold on.","A：彼は今出かけています。伝言をうけたまわりましょうか。B：はい、お願いします。折り返し電話するよう伝えてください。","伝言をたのんでいる → <b>Yes, please.</b>"],
+["A: I'd like two hamburgers, please.<br>B: ___","For here or to go?","How much is it?","Here's your change.","What would you like?","A：ハンバーガーを2つください。B：こちらでめし上がりますか、お持ち帰りですか。","注文を受けた店員の言葉 → <b>For here or to go?</b>"],
+["A: What do you want to be in the future?<br>B: ___","I want to be a nurse.","I want to go home.","I'm a student.","I'll be fine.","A：将来何になりたいの？ B：看護師になりたい。","What do you want to be → なりたい職業を答える"],
+["A: Which season do you like the best?<br>B: ___","Spring. I love the cherry blossoms.","Yes, I like it.","Every day.","It's spring now.","A：どの季節がいちばん好き？ B：春。桜が大好きなの。","Which season → 季節を答える"],
+["A: Oh no, I left my umbrella at home.<br>B: ___","You can use mine.","You're welcome.","No, I didn't.","That's mine.","A：しまった、かさを家に忘れちゃった。B：私のを使っていいよ。","かさがない人へ → 貸してあげる"],
+["A: Who is that woman over there?<br>B: ___ She's our new music teacher.","That's Ms. Green.","She's fine.","Over there.","Yes, she is.","A：あそこにいる女の人はだれ？ B：グリーン先生だよ。新しい音楽の先生なんだ。","Who（だれ）→ 名前を答える"]];
+const BL='<span class="bl">（　　　）</span>';
+function shuffleT(a){ const b=a.slice(); for(let i=b.length-1;i>0;i--){const j=R(0,i);[b[i],b[j]]=[b[j],b[i]];} return b; }
+function bankQ(it,kind){
+  const [en,ok,d1,d2,d3,jp,why]=it, ch=shuffleT([ok,d1,d2,d3]);
+  const head=kind==='talk'?'会話の（　）に入るものを選びなさい。':'（　）に入るものを選びなさい。';
+  return {type:'choice',choices:ch,answer:ch.indexOf(ok),
+    text:`${head}<span class="en">${en.replace('___',BL)}</span>`,
+    explain:`${why}<br><span class="tr">【訳】${jp}</span>`};
+}
+const genVocab=lv=>bankQ(pick(lv==='std'?VOCAB_S:VOCAB_B),'vocab');
+const genTalk=lv=>bankQ(pick(lv==='std'?TALK_S:TALK_B),'talk');
+
+/* ---------- 画面 ---------- */
+const UNITS={vocab:{name:'語い・文法',gen:genVocab,g:'英検3級'},talk:{name:'会話文',gen:genTalk,g:'英検3級'}};
+const LEVELS={basic:'基本',std:'標準'};
+const S={name:store.get('ek_name',''),unit:store.get('ek_unit','vocab'),level:store.get('ek_level','basic'),count:store.get('ek_count',5)};
+if(!UNITS[S.unit]) S.unit='vocab';
+/* URLで単元・レベル・問題数を指定すると、開いてすぐ1問目から始まる（例：?u=prop&lv=std&n=5） */
+const URLP=new URLSearchParams(location.search);
+const REVU=URLP.get('m');                     // ?m=all（全部）/ ?m=prop など（単元だけ）
+const DIRECT=!!UNITS[URLP.get('u')]||REVU!==null;
+if(DIRECT){
+  S.unit=URLP.get('u');
+  S.level=LEVELS[URLP.get('lv')]?URLP.get('lv'):'basic';
+  const n=+URLP.get('n'); S.count=[5,10,15].includes(n)?n:5;
+}
+/* まちがえた問題リスト（mh_miss）：まちがえると入り、やり直しで正解すると消える */
+const missList=()=>store.get('ek_miss',[]);
+function missAdd(q){const l=missList().filter(x=>x.q.text!==q.text); l.push({u:S.unit,q,t:Date.now()}); store.set('ek_miss',l.slice(-80));}
+function missDel(q){store.set('ek_miss',missList().filter(x=>x.q.text!==q.text));}
+const missOf=f=>missList().filter(x=>!f||f==='all'||x.u===f);
+function missCard(f){
+  const n=missOf(f).length;
+  return n?`<section class="card miss"><div class="mh"><b>まちがえた問題リスト</b><span><b>${n}</b> 問</span></div><p class="ms">テスト前にもう一度。正解するとリストから消えるよ</p><button class="btn pri" id="rev">まちがえた問題だけやる</button></section>`
+    :`<section class="card miss"><div class="mh"><b>まちがえた問題リスト</b><span><b>0</b> 問</span></div><p class="ms">まちがえた問題はここにたまるよ</p></section>`;
+}
+function review(f){
+  S.rf=f||'all';
+  const l=missOf(S.rf);
+  if(!l.length){ app.innerHTML=`<header class="top"><h1>まちがい直し</h1></header><section class="card"><p class="ms" style="text-align:center;font-size:16px">まちがえた問題はありません！<br>すばらしい！</p>${REVU!==null?'':'<button class="btn pri big" id="home">ホームへ</button>'}</section>`; if($('home'))$('home').onclick=home; return; }
+  Q={qs:l.slice(0,10).map(x=>x.q),us:l.slice(0,10).map(x=>x.u),i:0,res:[],rev:true};
+  quiz();
+}
+
+/* ---------- カレンダー ---------- */
+const p2=n=>String(n).padStart(2,'0');
+const dk=d=>`${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}`;
+const RK=['gold','silver','bronze','done'], RKN=['金','銀','銅',''];
+const RKL=['金の王冠！','トロフィー！','銅メダル！'];
+const ICON={
+  gold:`<svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M3 17 4.5 7.5l4.5 4L12 5l3 6.5 4.5-4L21 17z" fill="currentColor"/><rect x="3" y="18.5" width="18" height="2.5" rx="1" fill="currentColor"/><circle cx="4.5" cy="6.6" r="1.7" fill="currentColor"/><circle cx="12" cy="3.9" r="1.7" fill="currentColor"/><circle cx="19.5" cy="6.6" r="1.7" fill="currentColor"/></svg>`,
+  silver:`<svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M7 3h10v5a5 5 0 0 1-10 0z" fill="currentColor"/><path d="M7 5H4.2v1.4A3.6 3.6 0 0 0 7.8 10M17 5h2.8v1.4A3.6 3.6 0 0 1 16.2 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><rect x="10.9" y="12.6" width="2.2" height="4.6" fill="currentColor"/><rect x="7.5" y="17" width="9" height="4" rx="1" fill="currentColor"/></svg>`,
+  bronze:`<svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M6.5 2h4.2l2.4 6.8H8.9zM17.5 2h-4.2l-2.4 6.8h4.2z" fill="currentColor" opacity=".65"/><circle cx="12" cy="15" r="6.6" fill="currentColor"/><path d="m12 11.4 1.1 2.3 2.5.3-1.8 1.7.5 2.5L12 17l-2.3 1.2.5-2.5-1.8-1.7 2.5-.3z" fill="var(--card)" opacity=".9"/></svg>`
+};
+const rankOf=v=>v.r!==undefined?v.r:(v.p?0:3);   // 0金 1銀 2銅 3ふつう
+function streak(days){const d=new Date();let n=0;if(!days[dk(d)])d.setDate(d.getDate()-1);while(days[dk(d)]){n++;d.setDate(d.getDate()-1);}return n;}
+function calHTML(days){
+  const y=S.cy,m=S.cm,first=new Date(y,m,1).getDay(),last=new Date(y,m+1,0).getDate(),tk=dk(new Date()),pre=`${y}-${p2(m+1)}-`;
+  let h=['日','月','火','水','木','金','土'].map((w,i)=>`<div class="wd ${i===0?'sun':i===6?'sat':''}">${w}</div>`).join('');
+  for(let i=0;i<first;i++) h+='<div></div>';
+  for(let d=1;d<=last;d++){
+    const k=pre+p2(d),v=days[k],wd=(first+d-1)%7;
+    h+=`<div class="d ${wd===0?'sun':wd===6?'sat':''} ${k===tk?'today':''} ${k>tk?'future':''} ${v?RK[rankOf(v)]:''}" aria-label="${m+1}月${d}日${v?(rankOf(v)<3?` ${RKN[rankOf(v)]}のマーク`:' 取り組んだ日'):''}">${v&&rankOf(v)<3?ICON[RK[rankOf(v)]]:''}<span>${d}</span></div>`;
+  }
+  const cnt=Object.keys(days).filter(k=>k.startsWith(pre)).length;
+  return `<div class="cal-h"><button id="cprev" aria-label="前の月">‹</button><b>${y}年 ${m+1}月</b><button id="cnext" aria-label="次の月">›</button></div>
+  <div class="cal">${h}</div>
+  <div class="cal-f"><span class="lgi gold">${ICON.gold}全問正解</span><span class="lgi silver">${ICON.silver}1問ミス</span><span class="lgi bronze">${ICON.bronze}2問ミス</span><span><i class="lg done"></i>取り組んだ日</span><span>今月 <b>${cnt}</b> 日</span></div>`;
+}
+function bindCal(days){
+  const mv=s=>{S.cm+=s;if(S.cm<0){S.cm=11;S.cy--;}if(S.cm>11){S.cm=0;S.cy++;}$('calbox').innerHTML=calHTML(days);bindCal(days);};
+  $('cprev').onclick=()=>mv(-1); $('cnext').onclick=()=>mv(1);
+}
+let Q=null;
+const app=document.getElementById('app');
+const $=id=>document.getElementById(id);
+
+function plain(html){
+  const d=document.createElement('div');
+  d.innerHTML=html.replace(/<br\s*\/?>/g,' ').replace(/<span class="eq">/g,'<span> ');
+  d.querySelectorAll('.frac').forEach(f=>f.replaceWith(f.dataset.t));
+  return d.textContent.replace(/\s+/g,' ').trim();
+}
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),1800);}
+
+function home(){
+  const hist=store.get('ek_hist',[]), days=store.get('ek_days',{}), st=streak(days), today=!!days[dk(new Date())];
+  const now=new Date(); S.cy=now.getFullYear(); S.cm=now.getMonth();
+  const seg=(id,obj,cur)=>`<div class="seg ${id==='units'?'col':''}" id="${id}">${Object.entries(obj).map(([k,v])=>`<button class="opt ${String(cur)===k?'on':''}" data-k="${k}">${v}</button>`).join('')}</div>`;
+  app.innerHTML=`
+  <header class="top"><h1>英検3級ドリル</h1><p class="sub">単元を選んで、問題をといてみよう</p></header>
+  <section class="card">
+    <div class="streak"><div>${today?'<b>今日のマーク、ついてるよ！</b><br>この調子で明日もマークをふやそう':'<b>今日はまだマークがないよ</b><br>1回といて、カレンダーにマークをつけよう'}</div><div class="sn">れんぞく<b>${st}</b>日</div></div>
+    <div id="calbox">${calHTML(days)}</div>
+  </section>
+  <section class="card">
+    <div class="lbl">単元</div>${seg('units',Object.fromEntries(Object.entries(UNITS).map(([k,u])=>[k,u.g+" "+u.name])),S.unit)}
+    <div class="lbl">レベル</div>${seg('levels',LEVELS,S.level)}
+    <div class="lbl">問題数</div>${seg('counts',{5:'5問',10:'10問',15:'15問'},S.count)}
+    <button class="btn pri big" id="start">スタート</button>
+  </section>
+  ${missCard('all')}
+  ${hist.length?`<section class="card"><h2>これまでの記録</h2><ul class="hist">${hist.slice(0,8).map(h=>`<li><span>${esc(h.date)}</span><span>${esc(h.unit)}（${esc(h.level)}）</span><b>${h.score}/${h.total}</b></li>`).join('')}</ul></section>`:''}`;
+  const bind=(id,key,conv)=>$(id).addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;S[key]=conv(b.dataset.k);store.set('ek_'+key,S[key]);$(id).querySelectorAll('.opt').forEach(x=>x.classList.toggle('on',x===b));});
+  bind('units','unit',String);bind('levels','level',String);bind('counts','count',Number);
+  $('start').onclick=start;
+  if($('rev')) $('rev').onclick=()=>review('all');
+  bindCal(days);
+  window.scrollTo(0,0);
+}
+
+function start(){
+  const gen=UNITS[S.unit].gen, qs=[], seen=new Set();
+  while(qs.length<S.count){
+    let q,tries=0; do{q=gen(S.level);tries++;}while(seen.has(q.text)&&tries<30);
+    seen.add(q.text); qs.push(q);
+  }
+  Q={qs,i:0,res:[]};
+  quiz();
+}
+
+function quiz(){
+  const q=Q.qs[Q.i];
+  Q.inp=q.type==='coord'?['','']:[q.type==='choice'?null:''];
+  Q.f=0; Q.done=false; Q.sel=[];
+  app.innerHTML=`
+  <header class="qtop">${DIRECT?'<span></span>':'<button class="link" id="quit">← やめる</button>'}<span>${Q.rev?'まちがい直し':UNITS[S.unit].name+'・'+LEVELS[S.level]}</span><span class="cnt">${Q.i+1} / ${Q.qs.length}</span></header>
+  <div class="bar"><i style="width:${Q.i/Q.qs.length*100}%"></i></div>
+  <section class="card"><div class="qno">第${Q.i+1}問${Q.rev&&UNITS[Q.us[Q.i]]?`<span class="qu">${UNITS[Q.us[Q.i]].name}</span>`:''}</div><div class="qtext">${q.text}</div>${q.svg?`<div class="fig">${q.svg}</div>`:''}</section>
+  <section class="card" id="ans"></section>`;
+  if($('quit')) $('quit').onclick=()=>{if(confirm('とちゅうでやめてホームにもどりますか？'))home();};
+  $('ans').onclick=onAns;
+  renderAns();
+  window.scrollTo(0,0);
+}
+
+function filled(){const q=Q.qs[Q.i]; if(q.type==='order') return Q.sel.length===q.tiles.length; if(q.type==='text') return norm(Q.inp[0])!==''; return Q.inp.every(v=>v!==null&&v!==''&&v!=='−');}
+const norm=t=>String(t||'').trim().toLowerCase().replace(/\s+/g,' ');
+const ordStr=q=>q.answer.join(' ')+q.end;
+function renderAns(){
+  const q=Q.qs[Q.i], el=$('ans');
+  if(Q.done) return;
+  const box=i=>`<button class="box ${Q.f===i?'f':''}" data-f="${i}" aria-label="答えの入力らん">${Q.inp[i]||'&nbsp;'}</button>`;
+  let h='';
+  if(q.type==='order'){
+    h=`<div class="slot">${Q.sel.length?Q.sel.map((ti,k)=>`<button class="tile on" data-r="${k}">${esc(q.tiles[ti])}</button>`).join(''):'<span class="ph">下の単語を順にタップ</span>'}<span class="endp">${q.end}</span></div>
+    <div class="pool">${q.tiles.map((w,ti)=>Q.sel.includes(ti)?`<span class="tile gone">${esc(w)}</span>`:`<button class="tile" data-t="${ti}">${esc(w)}</button>`).join('')}</div>
+    <p class="hint">まちがえたら、上の単語をタップするともどせます</p>`;
+  }else if(q.type==='text'){
+    h=`<div class="arow"><span>${q.label}</span><input class="tin" id="tin" type="text" inputmode="latin" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" value="${esc(Q.inp[0]||'')}" aria-label="答えを英語で入力"></div>`;
+  }else if(q.type==='choice'){
+    h=`<div class="choices">${q.choices.map((c,i)=>`<button class="opt ${Q.inp[0]===i?'on':''}" data-c="${i}">${c}</button>`).join('')}</div>`;
+  }else{
+    h=q.type==='coord'
+      ?`<div class="arow coord"><span>${q.label}(</span>${box(0)}<span>,</span>${box(1)}<span>)</span></div>`
+      :`<div class="arow"><span>${q.label}</span>${box(0)}${q.unit?`<span>${q.unit}</span>`:''}</div>`;
+    h+=`<div class="keys">${['7','8','9','4','5','6','1','2','3','±','0','⌫'].map(k=>`<button data-k="${k}" aria-label="${k==='±'?'マイナスをつける・はずす':k==='⌫'?'1文字けす':k}">${k==='±'?'＋/−':k}</button>`).join('')}</div>`;
+  }
+  h+=`<button class="btn pri big" id="chk" ${filled()?'':'disabled'}>答え合わせ</button>`;
+  el.innerHTML=h;
+  if(q.type==='text'){ const t=$('tin'); t.oninput=()=>{Q.inp[0]=t.value; $('chk').disabled=!filled();}; t.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault(); if(filled()){t.blur(); check();}}}; }
+}
+function onAns(e){
+  const b=e.target.closest('button'); if(!b) return;
+  if(b.id==='chk') return check();
+  if(b.id==='next') return next();
+  if(Q.done) return;
+  if(b.dataset.c!==undefined){Q.inp[0]=+b.dataset.c;return renderAns();}
+  if(b.dataset.t!==undefined){Q.sel.push(+b.dataset.t);return renderAns();}
+  if(b.dataset.r!==undefined){Q.sel.splice(+b.dataset.r,1);return renderAns();}
+  if(b.dataset.f!==undefined){Q.f=+b.dataset.f;return renderAns();}
+  const k=b.dataset.k; if(!k) return;
+  let v=Q.inp[Q.f];
+  if(k==='⌫') v=v.slice(0,-1);
+  else if(k==='±') v=v.startsWith('−')?v.slice(1):'−'+v;
+  else { const d=v.replace('−',''); if(d.length>=5) return; v=(d==='0'?v.replace(/0$/,''):v)+k; }
+  Q.inp[Q.f]=v;
+  renderAns();
+}
+const num=s=>{const t=s.replace('−','-');return /^-?\d+$/.test(t)?parseInt(t,10):null;};
+function fmtAns(q){if(q.type==='order')return ordStr(q); if(q.type==='text')return q.answer; return q.type==='coord'?`(${M(q.answer[0])}, ${M(q.answer[1])})`:q.type==='choice'?q.choices[q.answer]:M(q.answer)+(q.unit||'');}
+function fmtInp(q,inp){if(q.type==='order')return Q.sel.map(i=>q.tiles[i]).join(' ')+q.end; if(q.type==='text')return norm(inp[0]); return q.type==='coord'?`(${inp[0]}, ${inp[1]})`:q.type==='choice'?q.choices[inp[0]]:inp[0]+(q.unit||'');}
+function check(){
+  if(!filled()) return;
+  const q=Q.qs[Q.i];
+  let ok;
+  if(q.type==='order') ok=Q.sel.map(i=>q.tiles[i]).join(' ')===q.answer.join(' ');
+  else if(q.type==='text') ok=norm(Q.inp[0])===q.answer;
+  else if(q.type==='choice') ok=Q.inp[0]===q.answer;
+  else if(q.type==='coord') ok=num(Q.inp[0])===q.answer[0]&&num(Q.inp[1])===q.answer[1];
+  else ok=num(Q.inp[0])===q.answer;
+  Q.res.push({q,inp:fmtInp(q,Q.inp),ok});
+  if(Q.rev){ if(ok) missDel(q); } else if(!ok) missAdd(q);
+  Q.done=true;
+  const last=Q.i===Q.qs.length-1;
+  $('ans').innerHTML=`
+    <div class="fb ${ok?'ok':'ng'}"><div class="mark">${ok?'◯ 正解！':'✕ おしい！'}</div>${Q.rev&&ok?'<div class="you">リストから消えたよ！</div>':!Q.rev&&!ok?'<div class="you">まちがえた問題リストに入れたよ</div>':''}
+      ${ok?'':`<div class="you">あなたの答え：${esc(fmtInp(q,Q.inp))}</div><div class="you">正しい答え：<b>${fmtAns(q)}</b></div>`}</div>
+    <div class="exp"><div class="exph">解き方</div>${q.explain}</div>
+    <button class="btn pri big" id="next">${last?'結果を見る':'次の問題へ'}</button>`;
+  document.querySelector('.bar i').style.width=((Q.i+1)/Q.qs.length*100)+'%';
+  $('ans').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function next(){ if(Q.i<Q.qs.length-1){Q.i++;quiz();} else result(); }
+
+function result(){
+  const sc=Q.res.filter(r=>r.ok).length, tot=Q.res.length, pct=sc/tot;
+  const d=new Date(), ds=`${d.getMonth()+1}/${d.getDate()} ${d.getHours()}:${String(d.getMinutes()).padStart(2,'0')}`;
+  const uname=Q.rev?'まちがい直し':UNITS[S.unit].name, lname=Q.rev?'リスト':LEVELS[S.level];
+  const hist=store.get('ek_hist',[]); hist.unshift({date:ds,unit:uname,level:lname,score:sc,total:tot}); store.set('ek_hist',hist.slice(0,30));
+  const days=store.get('ek_days',{}), k=dk(d), firstToday=!days[k];
+  const miss=tot-sc, rank=miss<=2?miss:3, prev=days[k]?rankOf(days[k]):3;
+  days[k]={n:((days[k]&&days[k].n)||0)+1,r:Math.min(prev,rank)}; store.set('ek_days',days);
+  const best=days[k].r;
+  const st=streak(days);
+  const msg=pct===1?'全問正解！すばらしい！':pct>=.8?'よくできました！':pct>=.5?'あと少し！まちがえた問題を見直そう':'解き方を読んで、もう一度チャレンジしよう';
+  const now=new Date(); S.cy=now.getFullYear(); S.cm=now.getMonth();
+  const text=()=>[`【英検3級 結果】`,(Q.rev?`単元：まちがい直し（のこり ${missOf(S.rf).length}問）`:`単元：${UNITS[S.unit].g} ${UNITS[S.unit].name}（${LEVELS[S.level]}）`),`日時：${d.getFullYear()}/${ds}`,`得点：${sc} / ${tot}`,`れんぞく：${st}日`,'',
+    ...Q.res.map((r,i)=>`${i+1}. ${r.ok?'◯':'✕'} ${plain(r.q.text)}\n   答え：${r.inp}${r.ok?'':`（正：${fmtAns(r.q)}）`}`)].join('\n');
+  app.innerHTML=`
+  <header class="top"><h1>結果</h1><p class="sub">${uname}・${lname}</p></header>
+  <section class="card">
+    <div class="stamp ${RK[rank]}">${rank<3?ICON[RK[rank]]:''}<span>${d.getMonth()+1}/${d.getDate()}</span>${rank<3?RKL[rank]:firstToday?'マークGET！':'今日もできた！'}</div>
+    <div class="stk">${['全問正解で<b>金の王冠</b>！','1問ミスで<b>銀のトロフィー</b>！あと1問で王冠！','2問ミスで<b>銅メダル</b>！','カレンダーにマークがついたよ'][rank]}${best<rank?`<br>今日のカレンダーは<b>${RKN[best]}のマーク</b>のまま`:''}<br>れんぞく <b>${st}</b> 日</div>
+    <div class="score"><b>${sc}</b><small> / ${tot}</small><p>${msg}</p></div>
+    <a class="btn big line" id="line" href="https://line.me/R/share?text=${encodeURIComponent(text())}">LINEで先生に送る</a>
+    <button class="link small" id="copy">LINEがうまく開かないときは、結果をコピー</button></section>
+  ${Q.rev?(missOf(S.rf).length?`<section class="card miss"><div class="mh"><b>まちがえた問題リスト</b><span>のこり <b>${missOf(S.rf).length}</b> 問</span></div><button class="btn pri" id="rev">つづけてやり直す</button></section>`:'<section class="card miss"><p class="ms" style="text-align:center;font-size:16px"><b>リストの問題をぜんぶクリア！</b></p></section>'):`
+  <section class="card"><h2>つぎのレベルをえらぶ</h2>
+    <div class="row2">${Object.entries(LEVELS).map(([lk,lv])=>`<button class="btn ${lk===S.level?'':'pri'}" data-lv="${lk}">${lv}で${S.count}問${lk===S.level?'<br><small>もう一度</small>':''}</button>`).join('')}</div>
+    ${DIRECT?'':'<button class="link" id="home" style="margin-top:10px">ほかの単元をえらぶ</button>'}</section>
+  ${missCard(S.unit).replace('まちがえた問題リスト','まちがえた問題リスト（この単元）')}`}
+  <section class="card"><div class="streak"><div><b>あなたのカレンダー</b><br>毎日マークをふやそう</div><div class="sn">れんぞく<b>${st}</b>日</div></div><div id="calbox">${calHTML(days)}</div></section>
+  <section class="card"><h2>ふりかえり</h2><ul class="rlist">${Q.res.map((r,i)=>`<li><span class="m ${r.ok?'ok':'ng'}">${r.ok?'◯':'✕'}</span><div><div>${i+1}. ${esc(plain(r.q.text))}</div><div class="rd">あなた：${esc(r.inp)}${r.ok?'':`　正解：${fmtAns(r.q)}`}</div></div></li>`).join('')}</ul></section>`;
+  $('copy').onclick=()=>copy(text());
+  app.querySelectorAll('[data-lv]').forEach(b=>b.onclick=()=>{S.level=b.dataset.lv;start();});
+  if($('home')) $('home').onclick=home;
+  if($('rev')) $('rev').onclick=()=>review(Q.rev?S.rf:S.unit);
+  bindCal(days);
+  window.scrollTo(0,0);
+}
+function copy(t){
+  const done=()=>toast('コピーしました。LINEに貼りつけて送ってね');
+  const fb=()=>{const a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy');done();}catch(e){toast('コピーできませんでした');}a.remove();};
+  if(navigator.clipboard&&window.isSecureContext) navigator.clipboard.writeText(t).then(done,fb); else fb();
+}
+if(REVU!==null) review(REVU); else if(DIRECT) start(); else home();
+</script>
+</body>
+</html>
