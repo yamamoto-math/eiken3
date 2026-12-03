@@ -1,0 +1,26 @@
+{
+  "name": "英検3級ドリル",
+  "short_name": "英検3級",
+  "display": "standalone",
+  "background_color": "#f6f7fb",
+  "theme_color": "#6b45c9",
+  "lang": "ja",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
